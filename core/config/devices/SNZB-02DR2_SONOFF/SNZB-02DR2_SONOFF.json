@@ -43,6 +43,18 @@
                 "execAtCreation": "yes",
                 "comment": "Reporting every 5 to 10mins"
             },
+            "Temperature-Max": {
+                "use": "inf_generic-NumericBadge",
+                "params": "ep=01&clustId=FC11&attrId=2008",
+                "logicalId": "FC11-01-2008",
+                "isVisible": 1
+            },
+            "Temperature-Min": {
+                "use": "inf_generic-NumericBadge",
+                "params": "ep=01&clustId=FC11&attrId=2009",
+                "logicalId": "FC11-01-2009",
+                "isVisible": 1
+            },
             "Bind 01-0402-ToZigate": {
                 "use": "act_zbBindToZigate",
                 "params": "ep=01&clustId=0402",

@@ -1,0 +1,15 @@
+{
+    "inf_zbAttr-0402-MaxMeasuredValue": {
+        "comment": "0402/Temperature measurement cluster, attrib 0002/MaxMeasuredValue, type int16",
+        "subType": "numeric",
+        "template": "badge",
+        "isHistorized": "1",
+        "configuration": {
+            "historizeRound": "1"
+        },
+        "type": "info",
+        "logicalId": "0402-#EP#-0002",
+        "unit": "\u00b0C",
+        "genericType": "TEMPERATURE"
+    }
+}

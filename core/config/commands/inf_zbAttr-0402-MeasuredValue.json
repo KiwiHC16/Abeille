@@ -1,7 +1,6 @@
 {
     "inf_zbAttr-0402-MeasuredValue": {
-        "comment": "0402/Temperature measurement cluster, attrib 0000/MeasuredValue",
-        "name": "MeasuredValue",
+        "comment": "0402/Temperature measurement cluster, attrib 0000/MeasuredValue, type int16",
         "subType": "numeric",
         "template": "badge",
         "isHistorized": "1",

@@ -1895,6 +1895,19 @@ function sendZigate(action, param) {
             pdmId = document.getElementById("idPdmId").value;
             if (pdmId != "") payload = "pdmId=" + pdmId;
             break;
+
+        case "zg0009": // Get Network State
+            topic = "CmdAbeille" + zgId + "/0000/zgGetNetworkStatus";
+            break;
+        case "zg0021": // Set Channel Mask
+            topic = "CmdAbeille" + zgId + "/0000/zgSetChannelMask";
+            mask = document.getElementById("idSetChanMask").value;
+            payload = "mask=" + mask;
+            break;
+        case "zg0024": // Start Network
+            topic = "CmdAbeille" + zgId + "/0000/zgStartNetwork";
+            break;
+
         default:
             console.log("ERROR: Unsupported action '" + action + "'");
             return; // Nothing to do

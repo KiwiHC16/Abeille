@@ -7,6 +7,7 @@
 - Correction: Regression page config. Plus moyen de faire une mise-à-jour de Zigate.
 - Amélioration: Page config revue mineure + FW par défaut Zigate v2 = '0005-0324'.
 - Nouveauté: Zigate en 'Raw' seulement. 'Hybride' plus supporté.
+- Amélioration: Onglet avancé Zigate: Ajout support cmdes 0009/0021/0024.
 
 ## 261116-BETA-1
 

@@ -246,6 +246,25 @@
             <a class="btn btn-danger" style="width:80px" onclick="sendZigate('zgRestorePdm', '')" title="{{Restore le contenu PDM de la Zigate}}">{{Restorer}}</a>
         </div>
     </div>
+
+    <div class="form-group">
+        <label class="col-sm-3 control-label">DEV MODE: 0009/zgGetNetworkStatus</label>
+        <div class="col-sm-5">
+            <a class="btn btn-danger" style="width:80px" onclick="sendZigate('zg0009', '')" title="{{Zigate get network state}}">{{Apply}}</a>
+        </div>
+    </div>    <div class="form-group">
+        <label class="col-sm-3 control-label">DEV MODE: 0021/zgSetChannelMask</label>
+        <div class="col-sm-5">
+            <a class="btn btn-danger" style="width:80px" onclick="sendZigate('zg0021', '')" title="{{Zigate channel change}}">{{Apply}}</a>
+            <input id="idSetChanMask" title="{{Channel mask (8B, hexa)}}" value="" style="width:60px; margin-left: 4px" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="col-sm-3 control-label">DEV MODE: 0024/zgStartNetwork</label>
+        <div class="col-sm-5">
+            <a class="btn btn-danger" style="width:80px" onclick="sendZigate('zg0024', '')" title="{{Zigate start network}}">{{Apply}}</a>
+        </div>
+    </div>
 <?php } ?>
 
 <hr>

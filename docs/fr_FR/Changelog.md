@@ -8,6 +8,7 @@
 - Amélioration: Page config revue mineure + FW par défaut Zigate v2 = '0005-0324'.
 - Nouveauté: Zigate en 'Raw' seulement. 'Hybride' plus supporté.
 - Amélioration: Onglet avancé Zigate: Ajout support cmdes 0009/0021/0024.
+- Amélioration: Sonoff SNZB-02DR2: Min & max (2797).
 
 ## 261116-BETA-1
 

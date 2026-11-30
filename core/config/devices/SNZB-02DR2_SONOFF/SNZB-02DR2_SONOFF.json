@@ -47,12 +47,14 @@
                 "use": "inf_generic-NumericBadge",
                 "params": "ep=01&clustId=FC11&attrId=2008",
                 "logicalId": "FC11-01-2008",
+                "calculValueOffset": "#value#/100",
                 "isVisible": 1
             },
             "Temperature-Min": {
                 "use": "inf_generic-NumericBadge",
                 "params": "ep=01&clustId=FC11&attrId=2009",
                 "logicalId": "FC11-01-2009",
+                "calculValueOffset": "#value#/100",
                 "isVisible": 1
             },
             "Bind 01-0402-ToZigate": {

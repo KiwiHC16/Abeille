@@ -61,15 +61,14 @@
     <div class="col-sm-5">
         <div >
             <input type="text" id="idChannel" abCmdLogicId="Network-Channel" title="{{Canal actuel}}" value="YY" readonly>
-            <select id="idZgChan" style="width:80px; margin-left:4px" title="{{Canal Zigbee choisi}}">
-                <?php
+            <!-- <select id="idZgChan" style="width:80px; margin-left:4px" title="{{Canal Zigbee choisi}}">
+                < ?php
                 for ($i = 11; $i < 27; $i++) {
                     echo '<option value='.$i.'>'.$i.'</option>';
                 }
                 ?>
             </select>
-            <!-- <a class="btn btn-danger" style="margin-left:4px" onclick="sendZigate('setChannel', '')">{{Appliquer}}</a> -->
-            <?php addZgButton("{{Appliquer}}", "btn-danger", 'setChannel'); ?>
+            < ?php addZgButton("{{Appliquer}}", "btn-danger", 'setChannel'); ?> -->
         </div>
     </div>
 </div>

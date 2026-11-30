@@ -9,6 +9,7 @@
 - Nouveauté: Zigate en 'Raw' seulement. 'Hybride' plus supporté.
 - Amélioration: Onglet avancé Zigate: Ajout support cmdes 0009/0021/0024.
 - Amélioration: Sonoff SNZB-02DR2: Min & max (2797).
+- Amélioration: Changement de canal Zigbee via la page de config et plus via onglet avancé Zigate.
 
 ## 261116-BETA-1
 

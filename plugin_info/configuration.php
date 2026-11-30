@@ -365,7 +365,7 @@
             echo '<label class="col-lg-3 control-label" data-toggle="tooltip">{{Canal Zigbee}} : </label>';
             echo '<div class="col-lg-4">';
                 echo '<input abGtwId="'.$gtwId.'" abCmdLogicId="Network-Channel" type="text" value="" title="{{Canal Zigbee actuel}}" readonly style="width:49%; display:inline-block; margin-right:1%">';
-                echo '<select id="idSelChan'.$gtwId.'" class="configKey form-control" data-l1key="ab::gtwChan'.$gtwId.'" title="{{Canal Zigbee choisi}}" disabled style="width:49%; display:inline-block; margin-left:1%">';
+                echo '<select id="idChanChoice-'.$gtwId.'" class="configKey form-control" data-l1key="ab::gtwChan'.$gtwId.'" title="{{Canal Zigbee choisi}}" style="width:49%; display:inline-block; margin-left:1%" onchange="zigbeeChannelChanged('.$gtwId.')">';
                     echo '<option value=0>auto</option>';
                     echo '<option value=11 selected>11</option>'; // Defaulting channel 11
                     for ($i = 12; $i < 27; $i++) {
@@ -376,7 +376,7 @@
         echo '</div>';
 
         echo '<div class="form-group">';
-            echo '<label class="col-lg-3 control-label" data-toggle="tooltip">{{Status : }}</label>';
+            echo '<label class="col-lg-3 control-label" data-toggle="tooltip">{{Status}} : </label>';
             echo '<div class="col-lg-4">';
                 echo '<select id="idSelGtwStatus'.$gtwId.'" class="configKey form-control" data-l1key="ab::gtwEnabled'.$gtwId.'" onchange="gtwStatusChanged('.$gtwId.')" title="{{Activer ou désactiver l\'utilisation de cette zigate.}}">';
                     echo '<option value="N" selected>{{Désactivée}}</option>';
@@ -1498,6 +1498,79 @@
             gtwId = elm.getAttribute("abGtwId");
             checkZigateTypeVsFw(gtwId, value);
         }
+    }
+
+    /* Called when Zigbee channel choice has changed */
+    function zigbeeChannelChanged(gtwId) {
+        let chan = $("#idChanChoice-"+gtwId).val();
+        console.log("zigbeeChannelChanged(gtwId=" + gtwId + ", chan=" + chan + ")");
+
+        if (chan == 0)
+            mask = 0x7fff800; // All channels = auto
+        else
+            mask = 1 << chan;
+        mask = mask.toString(16);
+        // Note: missing leading 0 completed in AbeilleCmdProcess.
+
+        // Request ALL devices to change channel
+        // But WARNING.. those who are not RxONWhenIdle may not receive it.
+        topic = "CmdAbeille" + gtwId + "/FFFF/mgmtNetworkUpdateReq";
+        payload = "scanChan=" + mask + "&scanDuration=FE";
+        sendToZigate(topic, payload);
+
+        topic = "CmdAbeille" + gtwId + "/0000/zgSetChannelMask";
+        payload = "mask=" + mask;
+        sendToZigate(topic, payload);
+
+        // Read back current channel
+        topic = "CmdAbeille" + gtwId + "/0000/zgGetNetworkStatus";
+        sendToZigate(topic, "");
+
+        config = new Object();
+        config["ab::gtwChan" + gtwId] = chan;
+        console.log("config=", config);
+        saveConfig(config);
+    }
+
+    function sendToZigate(topic, payload) {
+        $.ajax({
+            type: "POST",
+            url: "plugins/Abeille/core/ajax/AbeilleZigate.ajax.php",
+            data: {
+                action: "sendMsgToCmd",
+                topic: topic,
+                payload: payload,
+            },
+            dataType: "json",
+            global: false,
+            error: function (request, status, error) {
+                bootbox.alert(
+                    "ERREUR 'sendMsgToCmd' !<br>Votre installation semble corrompue.",
+                );
+            },
+            success: function (json_res) {
+                res = JSON.parse(json_res.result);
+                console.log("status=" + res.status);
+                if (res.status != 0) console.log("error=" + res.error);
+            },
+        });
+    }
+
+    /* Save given Abeille config (=> 'config' DB) */
+    function saveConfig(config) {
+        console.log("saveConfig(): config=", config);
+
+        $.ajax({
+            type: "POST",
+            url: "plugins/Abeille/core/ajax/Abeille.ajax.php",
+            data: {
+                action: "saveConfig",
+                config: JSON.stringify(config),
+            },
+            dataType: "json",
+            global: false,
+            success: function (json_res) {},
+        });
     }
 
     // throw new Error("Arrêt forcé ici.");

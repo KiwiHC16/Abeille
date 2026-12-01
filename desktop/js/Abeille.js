@@ -391,11 +391,11 @@ function refreshEqInfos() {
                 resetHw.style.display = "block";
             }
 
-            // Zigbee channel user choice
-            if (curEq.zgChan != "") {
-                select = document.getElementById("idZgChan");
-                select.value = curEq.zgChan;
-            }
+            // // Zigbee channel user choice
+            // if (curEq.zgChan != "") {
+            //     select = document.getElementById("idZgChan");
+            //     select.value = curEq.zgChan;
+            // }
         },
     });
 }

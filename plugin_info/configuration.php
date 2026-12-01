@@ -364,8 +364,8 @@
         echo '<div class="form-group">';
             echo '<label class="col-lg-3 control-label" data-toggle="tooltip">{{Canal Zigbee}} : </label>';
             echo '<div class="col-lg-4">';
-                echo '<input abGtwId="'.$gtwId.'" abCmdLogicId="Network-Channel" type="text" value="" title="{{Canal Zigbee actuel}}" readonly style="width:49%; display:inline-block; margin-right:1%">';
-                echo '<select id="idChanChoice-'.$gtwId.'" class="configKey form-control" data-l1key="ab::gtwChan'.$gtwId.'" title="{{Canal Zigbee choisi}}" style="width:49%; display:inline-block; margin-left:1%" onchange="zigbeeChannelChanged('.$gtwId.')">';
+                echo '<input abGtwId="'.$gtwId.'" abCmdLogicId="Network-Channel" type="text" value="" title="{{Dernier canal utilisé}}" readonly style="width:49%; display:inline-block; margin-right:1%">';
+                echo '<select id="idChanChoice-'.$gtwId.'" class="configKey form-control" data-l1key="ab::gtwChan'.$gtwId.'" title="{{Canal choisi}}" style="width:49%; display:inline-block; margin-left:1%" onchange="zigbeeChannelChanged('.$gtwId.')">';
                     echo '<option value=0>auto</option>';
                     echo '<option value=11 selected>11</option>'; // Defaulting channel 11
                     for ($i = 12; $i < 27; $i++) {

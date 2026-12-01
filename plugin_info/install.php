@@ -1018,6 +1018,8 @@
          * - Config DB: 'ab::zgPortX' => 'ab::gtwPortX'.
          * - Config DB: 'ab::zgIpAddrX' => 'ab::gtwIpAddrX'
          * - Config DB: 'ab::zgChanX' => 'ab::gtwChanX'
+         * - Config DB: 'ab::gtwChanX' defaulted to 0 (auto) instead of ''
+         * - Config DB: 'ab::gtwEnabledX' defaulted to 'N' instead of ''
          * - Cmd DB: Removed all 'Time-TimeStamp' info cmds.
          * - Cmd DB: 'setLevel' update: 'Level' renamed to 'level'
          * - Cmd DB: 'setLevel' update: 'EP' renamed to 'ep'
@@ -1025,7 +1027,7 @@
          * - Some eq updates forced from changed model.
          * - AbeilleCmd + Parser => AbeilleCmdD + ParserD
          */
-        if (intval($dbVersion) < 20261120) {
+        if (intval($dbVersion) < 20261201) {
             // 'config' DB updates
             for ($gtwId = 1; $gtwId <= maxGateways; $gtwId++) {
                 renameConfigKey("ab::zgEnabled$gtwId", "ab::gtwEnabled$gtwId");
@@ -1044,28 +1046,31 @@
 
                 renameConfigKey("ab::zgChan$gtwId", "ab::gtwChan$gtwId");
 
-//                 $gtwChan = config::byKey("ab::gtwChan$gtwId", 'Abeille', 0, true);
-// log::add('Abeille', 'debug', "  Gtw $gtwId, LA1=$gtwChan");
-//                 if (($gtwChan == "") || ($gtwChan == 0)) { // 
-//                     $gtwChan = 0;
-//                     $eqLogic = eqLogic::byLogicalId("Abeille$gtwId/0000", 'Abeille');
-//                     if (is_object($eqLogic)) {
-//                         // Identify last used channel
-//                         $eqId = $eqLogic->getId();
-//                         $cmdLogic = cmd::byEqLogicIdAndLogicalId($eqId, "Network-Channel");
-//                         if (is_object($cmdLogic)) {
-//                             $gtwChan = $cmdLogic->execCmd();
-// log::add('Abeille', 'debug', "  Gtw $gtwId, LA2=$gtwChan");
-//                             if ($gtwChan == "")
-//                                 $gtwChan = 0;
-//                         }
-//                     }
-//                     if ($gtwChan == 0) // Still unknown ?
-//                         $gtwChan = 11;
+                $gtwChan = config::byKey("ab::gtwChan$gtwId", 'Abeille', 0, true);
+                // log::add('Abeille', 'debug', "  Gtw $gtwId, LA1=$gtwChan");
+                if (($gtwChan == "") || ($gtwChan == 0)) {
+                    $gtwChan = 0; // In case it is ""
+                    $eqLogic = eqLogic::byLogicalId("Abeille$gtwId/0000", 'Abeille');
+                    if (is_object($eqLogic)) {
+                        // Identify last used channel
+                        $eqId = $eqLogic->getId();
+                        $cmdLogic = cmd::byEqLogicIdAndLogicalId($eqId, "Network-Channel");
+                        if (is_object($cmdLogic)) {
+                            $gtwChan = $cmdLogic->execCmd();
+                            // log::add('Abeille', 'debug', "  Gtw $gtwId, LA2=$gtwChan");
+                            if ($gtwChan == "")
+                                $gtwChan = 0;
+                        }
+                    }
 
-//                     log::add('Abeille', 'debug', "  Gateway $gtwId: Zigbee channel undefined => Defaulting channel $gtwChan");
-//                     config::save("ab::gtwChan$gtwId", $gtwChan, 'Abeille');
-//                 }
+                    log::add('Abeille', 'debug', "  Gateway $gtwId: Zigbee channel undefined => Defaulting channel $gtwChan");
+                    config::save("ab::gtwChan$gtwId", $gtwChan, 'Abeille');
+                }
+                $gtwEnabled = config::byKey("ab::gtwEnabled$gtwId", 'Abeille', 0, true);
+                if (($gtwEnabled == "") || ($gtwEnabled == 0)) {
+                    log::add('Abeille', 'debug', "  Gateway $gtwId: Status undefined => Defaulting to 'N'");
+                    config::save("ab::gtwEnabled$gtwId", "N", 'Abeille');
+                }
             }
 
             // Force some equipments update from model.
@@ -1159,7 +1164,7 @@
             $obsolete = ['AbeilleParser.log', 'AbeilleCmd.log'];
             removeLogs($obsolete);
 
-            config::save('ab::dbVersion', '20261120', 'Abeille');
+            config::save('ab::dbVersion', '20261201', 'Abeille');
         }
     } // End updateConfigDB()
 

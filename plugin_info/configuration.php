@@ -366,8 +366,9 @@
             echo '<div class="col-lg-4">';
                 echo '<input abGtwId="'.$gtwId.'" abCmdLogicId="Network-Channel" type="text" value="" title="{{Dernier canal utilisé}}" readonly style="width:49%; display:inline-block; margin-right:1%">';
                 echo '<select id="idChanChoice-'.$gtwId.'" class="configKey form-control" data-l1key="ab::gtwChan'.$gtwId.'" title="{{Canal choisi}}" style="width:49%; display:inline-block; margin-left:1%" onchange="zigbeeChannelChanged('.$gtwId.')">';
-                    echo '<option value=0>auto</option>';
-                    echo '<option value=11 selected>11</option>'; // Defaulting channel 11
+                    echo '<option value=0 selected>auto</option>';
+                    echo '<option value="">auto</option>';
+                    echo '<option value=11>11</option>'; // Defaulting channel 11
                     for ($i = 12; $i < 27; $i++) {
                         echo '<option value='.$i.'>'.$i.'</option>';
                     }
@@ -379,8 +380,9 @@
             echo '<label class="col-lg-3 control-label" data-toggle="tooltip">{{Status}} : </label>';
             echo '<div class="col-lg-4">';
                 echo '<select id="idSelGtwStatus'.$gtwId.'" class="configKey form-control" data-l1key="ab::gtwEnabled'.$gtwId.'" onchange="gtwStatusChanged('.$gtwId.')" title="{{Activer ou désactiver l\'utilisation de cette zigate.}}">';
+                    echo '<option value="" disabled hidden>{{Désactivée}}</option>';
                     echo '<option value="N" selected>{{Désactivée}}</option>';
-                    echo '<option value="Y">{{Activée}}</option>';
+                    echo '<option value="Y">{{Activée}}</option>';                
                 echo '</select>';
             echo '</div>';
         echo '</div>';
@@ -395,6 +397,14 @@
     .ml4px {
         margin-left: 4px;
     }
+    /* .abStyle-enabled {
+        background-color: #d4edda !important;
+        color: #155724 !important;
+    }
+    .abStyle-disabled {
+        background-color: #f8d7da !important;
+        color: #721c24 !important;
+    } */
 </style>
 
 <form class="form-horizontal">
@@ -1168,9 +1178,15 @@
 
     function gtwStatusChanged(gtwId) {
         let enabled = $("#idSelGtwStatus"+gtwId).val();
-        console.log("gtwStatusChanged("+gtwId+"), enabled="+enabled)
-        // document.getElementById('optionID').style.color = '#000';
-        // How to change color to highlight it is DISABLED ?
+        console.log("gtwStatusChanged("+gtwId+"), enabled="+enabled);
+
+        // TODO: Color change DOES NOT work
+        // const select = document.getElementById("idSelGtwStatus"+gtwId);
+        // select.classList.remove("abStyle-enabled", "abStyle-disabled");
+        // if (enabled == "Y")
+        //     select.classList.add("abStyle-enabled");
+        // else
+        //     select.classList.add("abStyle-disabled");
     }
 
     /* Verify Abeille's integrity using 'Abeille.md5' file. */

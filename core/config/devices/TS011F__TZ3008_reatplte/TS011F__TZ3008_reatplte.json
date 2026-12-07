@@ -14,7 +14,7 @@
         },
         "configuration": {
             "mainEP": "01",
-            "icon": "Tuya-SmartSocket-2"
+            "icon": "Tuya-SmartSocket"
         },
         "commands": {
             "Identify": {
@@ -50,44 +50,6 @@
                 "params": "clustId=0006&attrType=10&attrId=0000",
                 "execAtCreation": "yes"
             },
-            "Get Total energy": {
-                "use": "act_zbReadAttribute",
-                "params": "clustId=0702&attrId=0000",
-                "isVisible": "1"
-            },
-            "Total energy": {
-                "use": "inf_zbAttr-0702-CurrentSummationDelivered",
-                "params": "div=1",
-                "unit": "kWh",
-                "isVisible": "1"
-            },
-            "Read Metering Multiplier": {
-                "use": "act_zbReadAttribute",
-                "params": "clustId=0702&attrId=0301"
-            },
-            "Read Metering Divisor": {
-                "use": "act_zbReadAttribute",
-                "params": "clustId=0702&attrId=0302"
-            },
-            "Bind-0702-ToZigate": {
-                "use": "act_zbBindToZigate",
-                "params": "clustId=0702",
-                "execAtCreation": "yes"
-            },
-            "SetReporting-0702-TotalEnergy": {
-                "use": "act_zbConfigureReporting2",
-                "params": "clustId=0702&attrId=0000&attrType=25",
-                "execAtCreation": "yes"
-            },
-            "Get RMS Voltage": {
-                "use": "act_zbReadAttribute",
-                "params": "clustId=0B04&attrId=0505"
-            },
-            "RMS Voltage": {
-                "use": "inf_zbAttr-0B04-RMSVoltage",
-                "params": "mult=1&div=10",
-                "isVisible": "1"
-            },
             "Get RMS Current": {
                 "use": "act_zbReadAttribute",
                 "params": "clustId=0B04&attrId=0508"
@@ -120,12 +82,41 @@
             },
             "SetReporting 0B04-RMSCurrent": {
                 "use": "act_zbConfigureReporting2",
-                "params": "clustId=0B04&attrType=21&attrId=0508",
+                "params": "clustId=0B04&attrId=0508&attrType=21&changeVal=50",
                 "execAtCreation": "yes"
             },
             "SetReporting 0B04-ActivePower": {
                 "use": "act_zbConfigureReporting2",
-                "params": "clustId=0B04&attrType=29&attrId=050B",
+                "params": "clustId=0B04&attrId=050B&attrType=29&changeVal=10",
+                "execAtCreation": "yes"
+            },
+            "Read Metering Multiplier": {
+                "use": "act_zbReadAttribute",
+                "params": "clustId=0702&attrId=0301"
+            },
+            "Read Metering Divisor": {
+                "use": "act_zbReadAttribute",
+                "params": "clustId=0702&attrId=0302"
+            },
+            "Get Total energy": {
+                "use": "act_zbReadAttribute",
+                "params": "clustId=0702&attrId=0000",
+                "isVisible": "1"
+            },
+            "Total energy": {
+                "use": "inf_zbAttr-0702-CurrentSummationDelivered",
+                "params": "div=1",
+                "unit": "kWh",
+                "isVisible": "1"
+            },
+            "Bind-0702-ToZigate": {
+                "use": "act_zbBindToZigate",
+                "params": "clustId=0702",
+                "execAtCreation": "yes"
+            },
+            "SetReporting-0702-TotalEnergy": {
+                "use": "act_zbConfigureReporting2",
+                "params": "clustId=0702&attrId=0000&attrType=25",
                 "execAtCreation": "yes"
             }
         }

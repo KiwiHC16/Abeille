@@ -51,6 +51,11 @@
                 "params": "ep=01&clustId=0006&attrId=0000&attrType=10",
                 "execAtCreation": "yes"
             },
+            "Bind FC11-ToZigate": {
+                "use": "act_zbBindToZigate",
+                "params": "clustId=FC11",
+                "execAtCreation": "yes"
+            },
             "Get RMS Voltage": {
                 "use": "act_zbReadAttribute",
                 "params": "clustId=0B04&attrId=0505"

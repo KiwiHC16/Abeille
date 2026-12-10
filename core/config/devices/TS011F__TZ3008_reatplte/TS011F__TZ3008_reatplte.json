@@ -50,6 +50,14 @@
                 "params": "clustId=0006&attrType=10&attrId=0000",
                 "execAtCreation": "yes"
             },
+            "Get RMS Voltage": {
+                "use": "act_zbReadAttribute",
+                "params": "clustId=0B04&attrId=0505"
+            },
+            "RMS Voltage": {
+                "use": "inf_zbAttr-0B04-RMSVoltage",
+                "params": "mult=1&div=10"
+            },
             "Get RMS Current": {
                 "use": "act_zbReadAttribute",
                 "params": "clustId=0B04&attrId=0508"

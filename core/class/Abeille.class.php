@@ -31,7 +31,7 @@
     include_once __DIR__.'/AbeilleCmd.class.php'; // execute()
     include_once __DIR__.'/../../plugin_info/install.php'; // updateConfigDB()
     include_once __DIR__.'/../php/AbeilleLog.php'; // logGetLevelNumber()
-    // include_once __DIR__.'/../php/AbeilleModels.php'; // library to deal with models => getModelsList()
+    include_once __DIR__.'/../php/AbeilleModels.php'; // library to deal with models => getModelsList()
 
     const shmKey = 0xAB0100; // Shared memory ID
     const shmSize = 1400; // Shared memory max size

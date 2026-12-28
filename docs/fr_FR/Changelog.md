@@ -1,5 +1,7 @@
 # ChangeLog
 
+## 261228-BETA-1
+
 - Correction: Interne page config: error JS (auInfoCmds already been declared).
 - Correction: Support Tuya energy meter (2801).
 - Amélioration: Docs.
